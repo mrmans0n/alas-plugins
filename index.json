@@ -2,6 +2,31 @@
   "format": 1,
   "plugins": [
     {
+      "id": "dev.agent-quotas.alas",
+      "versions": [
+        {
+          "version": "2.0.3",
+          "api": 19,
+          "capabilities": [
+            "workspace.read",
+            "workspace.footer",
+            "timers",
+            "process.exec"
+          ],
+          "manifest": "https://github.com/mrmans0n/alas-plugins/releases/download/agent-quotas-v2.0.3/plugin.json",
+          "entry": "https://github.com/mrmans0n/alas-plugins/releases/download/agent-quotas-v2.0.3/plugin.js",
+          "hash": "b1fb455ec43692d957750ce7c20e39825800f369245d6c00e701d5aaa2d839c6",
+          "released": "2026-11-29"
+        }
+      ],
+      "name": "Agent Quotas",
+      "summary": "Claude and Codex quotas, meters and reset times in the workspace footer.",
+      "homepage": "https://github.com/mrmans0n/alas-plugins/tree/main/plugins/agent-quotas",
+      "author": "Erik Hasse",
+      "authorGitHub": "erik-hasse",
+      "icon": "gauge.with.dots.needle.67percent"
+    },
+    {
       "id": "io.nlopez.agent-usage",
       "versions": [
         {
