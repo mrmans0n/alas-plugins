@@ -1,7 +1,7 @@
 {
   "name": "@alas/plugin",
   "version": "0.14.0",
-  "description": "SDK for Alas plugins (API 4 to 18: JavaScript in JavaScriptCore, web pages, and stack workflows).",
+  "description": "SDK for Alas plugins (API 4 to 19: JavaScript in JavaScriptCore, web pages, stack workflows, and workspace footers).",
   "license": "MIT",
   "type": "module",
   "exports": {

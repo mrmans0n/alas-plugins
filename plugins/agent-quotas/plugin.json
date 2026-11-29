@@ -1,0 +1,64 @@
+{
+  "id": "dev.agent-quotas.alas",
+  "name": "Agent Quotas",
+  "summary": "Claude and Codex quotas, meters and reset times in the workspace footer.",
+  "author": "Erik Hasse",
+  "authorGitHub": "erik-hasse",
+  "icon": "gauge.with.dots.needle.67percent",
+  "version": "2.0.3",
+  "api": 19,
+  "entry": "plugin.js",
+  "capabilities": [
+    "workspace.read",
+    "workspace.footer",
+    "timers",
+    "process.exec"
+  ],
+  "processes": [
+    {
+      "id": "quota",
+      "command": [
+        "python3",
+        "-I",
+        "-c",
+        "\"\"\"Read subscription quota windows through the account's installed CLI.\"\"\"\nimport json\nimport os\nimport signal\nimport subprocess\nimport sys\nimport tempfile\nimport time\nfrom contextlib import contextmanager\nfrom datetime import datetime\n\n\n@contextmanager\ndef session(argv):\n    with subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,\n                          stderr=subprocess.DEVNULL, text=True, encoding=\"utf-8\") as child:\n        try:\n            yield child\n        finally:\n            try:\n                child.stdin.close()\n                child.wait(timeout=1)\n            except (BrokenPipeError, subprocess.TimeoutExpired):\n                pass\n            finally:\n                if child.poll() is None:\n                    child.kill()\n\n\ndef send(child, message):\n    child.stdin.write(json.dumps(message) + \"\\n\")\n    child.stdin.flush()\n\n\ndef receive(child, matches):\n    for line in child.stdout:\n        message = json.loads(line)\n        if matches(message):\n            return message\n    raise EOFError(\"CLI closed before replying\")\n\n\ndef sample(windows):\n    return {\"windows\": windows, \"observed\": int(time.time() * 1000)}\n\n\ndef codex():\n    with session([\"codex\", \"app-server\", \"--listen\", \"stdio://\"]) as child:\n        def request(number, method, params):\n            send(child, {\"id\": number, \"method\": method, \"params\": params})\n            return receive(child, lambda m: m.get(\"id\") == number)[\"result\"]\n\n        request(1, \"initialize\", {\"clientInfo\": {\"name\": \"alas_quotas\", \"version\": \"2\"}})\n        send(child, {\"method\": \"initialized\"})\n        account = request(2, \"account/read\", {\"refreshToken\": False})[\"account\"]\n        if not account or account[\"type\"] != \"chatgpt\" or account.get(\"planType\") == \"free\":\n            return {\"active\": False}\n        limits = request(3, \"account/rateLimits/read\", {})[\"rateLimits\"]\n        if (limits.get(\"planType\") or account.get(\"planType\")) in (None, \"free\", \"unknown\"):\n            return {\"active\": False}\n        windows = {}\n        for key in (\"primary\", \"secondary\"):\n            window = limits.get(key) or {}\n            label = {300: \"5h\", 10080: \"7d\"}.get(window.get(\"windowDurationMins\"))\n            if label:\n                reset = window.get(\"resetsAt\")\n                windows[label] = {\"used\": window[\"usedPercent\"], \"reset\": reset * 1000 if reset is not None else None}\n        return sample(windows)\n\n\ndef claude_windows(limits):\n    buckets = {\"5h\": limits.get(\"five_hour\"), \"7d\": limits.get(\"seven_day\")}\n    for row in limits.get(\"model_scoped\") or []:\n        if str(row.get(\"display_name\", \"\")).strip().casefold() == \"fable\":\n            buckets[\"Fable\"] = row\n            break\n    windows = {}\n    for label, row in buckets.items():\n        if not row or type(row.get(\"utilization\")) not in (int, float):\n            continue\n        used = row[\"utilization\"]\n        if not 0 <= used <= 100:\n            continue\n        reset = row.get(\"resets_at\")\n        if isinstance(reset, str):\n            reset = datetime.fromisoformat(reset.replace(\"Z\", \"+00:00\")).timestamp()\n        windows[label] = {\"used\": used, \"reset\": int(reset * 1000) if reset is not None else None}\n    return windows\n\n\ndef claude():\n    status = subprocess.run([\"claude\", \"auth\", \"status\", \"--json\"], stdin=subprocess.DEVNULL,\n                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=10)\n    auth = json.loads(status.stdout)\n    if not auth[\"loggedIn\"] or auth.get(\"authMethod\") != \"claude.ai\" or auth.get(\"subscriptionType\") in (None, \"\", \"free\"):\n        return {\"active\": False}\n    argv = [\"claude\", \"-p\", \"--input-format\", \"stream-json\", \"--output-format\", \"stream-json\", \"--verbose\",\n            \"--no-session-persistence\", \"--strict-mcp-config\", \"--setting-sources\", \"user\",\n            \"--settings\", '{\"disableAllHooks\":true}', \"--tools\", \"\"]\n    with session(argv) as child:\n        send(child, {\"type\": \"control_request\", \"request_id\": \"quota\",\n                     \"request\": {\"subtype\": \"get_usage\", \"skip_behaviors\": True}})\n        reply = receive(child, lambda m: m.get(\"type\") == \"control_response\" and\n                        m.get(\"response\", {}).get(\"request_id\") == \"quota\")\n        limits = reply[\"response\"][\"response\"][\"rate_limits\"]\n        if limits is None:\n            return {\"error\": \"Claude Code has no current quota reading.\"}\n        return sample(claude_windows(limits))\n\n\ndef timeout(_signum, _frame):\n    raise TimeoutError(\"CLI did not reply\")\n\n\nif __name__ == \"__main__\":\n    signal.signal(signal.SIGALRM, timeout)\n    signal.alarm(25)\n    try:\n        provider = {\"claude\": claude, \"codex\": codex}[sys.stdin.read().strip()]\n        # The CLIs use their working directory for project discovery, even for account queries.\n        with tempfile.TemporaryDirectory(prefix=\"alas-agent-quotas-\") as directory:\n            os.chdir(directory)\n            os.environ[\"PWD\"] = os.getcwd()\n            result = provider()\n    except FileNotFoundError:\n        result = {\"active\": False}\n    except (OSError, EOFError, KeyError, TypeError, ValueError, subprocess.SubprocessError):\n        result = {\"error\": \"The CLI could not report subscription usage.\"}\n    finally:\n        signal.alarm(0)\n    print(json.dumps(result))\n"
+      ]
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "quotas",
+        "title": "Agent Quotas",
+        "icon": "gauge.with.dots.needle.67percent",
+        "location": "right"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open",
+        "title": "Show Agent Quotas",
+        "slots": [
+          "palette",
+          "repo.menu"
+        ],
+        "opens": "quotas"
+      },
+      {
+        "id": "refresh",
+        "title": "Refresh Agent Quotas",
+        "slots": [
+          "palette"
+        ]
+      }
+    ]
+  },
+  "settings": [
+    {
+      "key": "showUsed",
+      "title": "Show % used (off shows % remaining)",
+      "type": "bool",
+      "default": true
+    }
+  ]
+}

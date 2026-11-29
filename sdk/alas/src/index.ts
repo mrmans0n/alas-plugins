@@ -16,6 +16,7 @@
  * ALAS_PROJECT_ID to run scripts before execution, for on-host capture wrappers. API 17 adds `requires`, which shows a
  * plugin only in projects with a recognized GitHub or GitLab remote. API 18 adds project-scoped
  * stack inventory, native action presentation, and mutation reservations in `@alas/plugin/stacks`.
+ * API 19 adds workspace footer items with meters, deadlines and commands.
  * For the page's side, see `@alas/plugin/page`.
  *
  * Inside Alas the only globals are the ECMAScript built-ins and `alas`: no `console`,
@@ -37,7 +38,7 @@ declare global {
 }
 
 /**
- * `plugin.json`, API 4 to 18. Unknown fields are ignored by Alas but rejected here, to catch typos.
+ * `plugin.json`, API 4 to 19. Unknown fields are ignored by Alas but rejected here, to catch typos.
  * Write `export default { ... } satisfies Manifest` to check a manifest against it.
  */
 export interface Manifest {
@@ -53,7 +54,7 @@ export interface Manifest {
   /** An SF Symbol name for the catalog, such as `"square.split.3x1"`; the name's initial without one. */
   icon?: string;
   version: string;
-  api: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18;
+  api: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
   /** The script, relative to the plugin folder. */
   entry: string;
   /**
@@ -101,7 +102,9 @@ export type Capability =
   /** API 7. */
   | "session.context"
   /** API 12: the usage history, in every project with `scope: "all"`. */
-  | "usage.read";
+  | "usage.read"
+  /** API 19: show status items and commands at the bottom of the workspace. */
+  | "workspace.footer";
 
 /**
  * `session.*` need `session.read`, `run.*` `runs.read`, `review.changed` `review.read`, `turn.finished` `usage.read`,
@@ -844,6 +847,26 @@ export function render(tab: number, root: Node): void {
 /** API 5: replaces the tree shown in the manifest's panel `panel`. API 6 section panels need their `place`. */
 export function renderPanel(panel: string, root: Node, place?: PanelPlace): void {
   sendNotification("view/render", { panel, ...place, root });
+}
+
+/** API 19: an item in the selected project's workspace footer. */
+export interface FooterItem {
+  id: string;
+  label: string;
+  symbol?: string;
+  /** Fraction from zero to one. */
+  meter?: number;
+  tone?: Tone;
+  /** Optional reset or expiry deadline in Unix milliseconds. */
+  values?: { label: string; text: string; deadline?: number }[];
+  command?: string;
+  help?: string;
+  trailing?: boolean;
+}
+
+/** API 19, capability `workspace.footer`: replaces this instance's footer items. An empty array clears them. */
+export function setFooter(items: FooterItem[]): void {
+  sendNotification("footer/set", { items });
 }
 
 export type DecorationSlot = "repo.row" | "worktree.row" | "run.row" | "changes.file";

@@ -1,0 +1,10 @@
+{
+  "name": "agent-quotas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --format=iife --target=es2022 --outfile=dist/plugin.js",
+    "test": "npm run --silent build && python3 -B -m unittest discover -s test && node --test test/*.test.mjs"
+  },
+  "dependencies": { "@alas/plugin": "*" }
+}
