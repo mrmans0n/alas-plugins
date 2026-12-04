@@ -23,6 +23,9 @@ nothing it shows can leave your Mac.
 the approval sheet says so. Other projects' turns are grouped as "Other projects", since the
 plugin only knows the names of this project's worktrees (`workspace.read`).
 
+In the **No project** entry the dashboard starts on **All projects**, since the home folder has few
+turns of its own.
+
 ## History starts at API 12
 
 Alas records turns from the version that added plugin API 12 on, and keeps 400 days of them.

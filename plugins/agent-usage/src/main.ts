@@ -110,6 +110,8 @@ definePlugin({
     switch (event.type) {
       case "activate":
         projectId = event.projectId;
+        // "No project" has few turns of its own: it is where one looks at everything.
+        if (projectId === "alas.no-project") scope = "all";
         requestSnapshot();
         load();
         break;

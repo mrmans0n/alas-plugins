@@ -17,6 +17,7 @@
  * plugin only in projects with a recognized GitHub or GitLab remote. API 18 adds project-scoped
  * stack inventory, native action presentation, and mutation reservations in `@alas/plugin/stacks`.
  * API 19 adds workspace footer items with meters, deadlines and commands.
+ * API 20 adds `requires.noProject`, for plugins that run only in the No project entry.
  * For the page's side, see `@alas/plugin/page`.
  *
  * Inside Alas the only globals are the ECMAScript built-ins and `alas`: no `console`,
@@ -38,7 +39,7 @@ declare global {
 }
 
 /**
- * `plugin.json`, API 4 to 19. Unknown fields are ignored by Alas but rejected here, to catch typos.
+ * `plugin.json`, API 4 to 20. Unknown fields are ignored by Alas but rejected here, to catch typos.
  * Write `export default { ... } satisfies Manifest` to check a manifest against it.
  */
 export interface Manifest {
@@ -54,7 +55,7 @@ export interface Manifest {
   /** An SF Symbol name for the catalog, such as `"square.split.3x1"`; the name's initial without one. */
   icon?: string;
   version: string;
-  api: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19;
+  api: 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20;
   /** The script, relative to the plugin folder. */
   entry: string;
   /**
@@ -78,9 +79,10 @@ export interface Manifest {
   remote?: boolean;
   /**
    * API 17: the plugin is shown only in projects whose git remotes include a recognized GitHub/GitLab one;
-   * never in plain folders.
+   * never in plain folders. API 20: `noProject` runs it only in the built-in No project entry (project id
+   * `alas.no-project`), one instance for the home folder instead of one per project.
    */
-  requires?: { codeHost?: "github" | "gitlab" };
+  requires?: { codeHost?: "github" | "gitlab"; noProject?: boolean };
   contributes?: {
     /** At most 4. */
     tabs?: TabDecl[];
