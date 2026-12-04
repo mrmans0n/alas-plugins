@@ -30,6 +30,19 @@
       "id": "io.nlopez.agent-usage",
       "versions": [
         {
+          "version": "0.3.0",
+          "api": 20,
+          "capabilities": [
+            "usage.read",
+            "workspace.read"
+          ],
+          "manifest": "https://github.com/mrmans0n/alas-plugins/releases/download/agent-usage-v0.3.0/plugin.json",
+          "entry": "https://github.com/mrmans0n/alas-plugins/releases/download/agent-usage-v0.3.0/plugin.js",
+          "web": "https://github.com/mrmans0n/alas-plugins/releases/download/agent-usage-v0.3.0/ui.js",
+          "hash": "382cb06f6ae3943be71b0985cc0c678d52426bf98bfe98de3968c89b0e7772e6",
+          "released": "2026-12-04"
+        },
+        {
           "version": "0.2.1",
           "api": 15,
           "capabilities": [
