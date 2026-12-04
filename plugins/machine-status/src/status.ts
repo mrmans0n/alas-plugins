@@ -24,8 +24,8 @@ export function parseReading(stdout: string): Reading | undefined {
   // "load average: 0.10, 0.20" on Linux, "load averages: 0.10 0.20" on macOS.
   const load = /load averages?:\s*([\d.]+)/.exec(stdout);
   const cores = /^cores (\d+)$/m.exec(stdout);
-  // The last columns of the df line: available 1K blocks, capacity, mount point.
-  const disk = /(\d+)\s+(\d+)%\s+\/\S*\s*$/.exec(stdout);
+  // The last columns of the df line: available 1K blocks, capacity, and a mount point that may hold spaces.
+  const disk = /(\d+)\s+(\d+)%\s+\/[^\n]*\s*$/.exec(stdout);
   if (!load || !cores || !disk || Number(cores[1]) < 1) return undefined;
   return { load: Number(load[1]), cores: Number(cores[1]), diskUsed: Number(disk[2]), diskFreeGiB: Number(disk[1]) / 1024 / 1024 };
 }

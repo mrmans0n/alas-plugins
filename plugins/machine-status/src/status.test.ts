@@ -13,6 +13,7 @@ test("readings parse from macOS and Linux output, and a partial reply is no read
   const linux = " 10:02:11 up 3 days,  1:02,  1 user,  load average: 0.08, 0.03, 0.01\ncores 2\n/dev/vda1       81106868 73000000   8106868      91% /\n";
   assert.deepEqual(parseReading(mac), { load: 5.3, cores: 10, diskUsed: 83, diskFreeGiB: 311244440 / 1024 / 1024 });
   assert.deepEqual({ ...parseReading(linux), diskFreeGiB: 0 }, { load: 0.08, cores: 2, diskUsed: 91, diskFreeGiB: 0 });
+  assert.equal(parseReading(linux.replace("% /", "% /Volumes/My Disk 2"))?.diskUsed, 91, "a mount point with spaces");
   assert.equal(parseReading("load average: 0.08, 0.03, 0.01\ncores 2\n"), undefined);
   assert.equal(parseReading("Welcome to the server\n"), undefined);
 });
