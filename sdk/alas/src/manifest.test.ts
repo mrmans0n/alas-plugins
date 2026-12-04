@@ -19,7 +19,7 @@ test("every plugin's plugin.json satisfies Manifest", () => {
   check("known-bad", JSON.stringify({ id: "a.b", name: "x", version: "1", api: 9, entry: "plugin.js", contributes: { panels: [{ id: "c", title: "C", location: "settings" }] } }));
   const base = { id: "a.b", name: "x", version: "1", api: 17, entry: "plugin.js" };
   check("requires-ok", JSON.stringify({ ...base, requires: { codeHost: "github" } }));
-  check("no-project-ok", JSON.stringify({ ...base, api: 20, requires: { noProject: true } }));
+  check("no-project-ok", JSON.stringify({ ...base, api: 20, requires: { noProject: true }, noProject: true }));
   check("known-bad-host", JSON.stringify({ ...base, requires: { codeHost: "bitbucket" } }));
   writeFileSync(join(dir, "tsconfig.json"), JSON.stringify({
     compilerOptions: { strict: true, noEmit: true, module: "preserve", moduleResolution: "bundler", allowImportingTsExtensions: true, types: [], skipLibCheck: true },
