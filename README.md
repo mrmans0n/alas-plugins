@@ -20,6 +20,7 @@ Plugins are experimental, and the API may still change.
 | [Worktree Setup](plugins/worktree-setup) | 11 | Copies files like `.env` from the main worktree into each new worktree and runs your setup command there, locally or on an SSH host. |
 | [Agent Quotas](plugins/agent-quotas) | 19 | Live Claude and Codex subscription quotas and reset times in the workspace footer. |
 | [Agent Usage](plugins/agent-usage) | 15 | A dashboard of your agents' turns, tokens, cost and usage-limit hits, per day, agent, model and worktree. |
+| [Home Inbox](plugins/home-inbox) | 20 | Your open pull requests and review requests across every GitHub repository, in the No project entry, through `gh`. |
 | [Test & Benchmark Explorer](plugins/test-benchmark-explorer) | 16 | Structured test and benchmark artifacts, comparisons and captured source freshness. Requires the API 16 Alas companion. |
 
 ## How a plugin runs

@@ -5,7 +5,7 @@
   "author": "Nacho Lopez",
   "authorGitHub": "mrmans0n",
   "icon": "chart.bar.xaxis",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "api": 15,
   "entry": "plugin.js",
   "web": "ui.js",

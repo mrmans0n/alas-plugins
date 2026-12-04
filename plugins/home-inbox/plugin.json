@@ -1,0 +1,60 @@
+{
+  "id": "io.nlopez.home-inbox",
+  "name": "Home Inbox",
+  "summary": "Your open pull requests and review requests across every GitHub repository, in No project.",
+  "author": "Nacho Lopez",
+  "authorGitHub": "mrmans0n",
+  "icon": "tray.full",
+  "version": "0.1.0",
+  "api": 20,
+  "requires": {
+    "noProject": true
+  },
+  "entry": "plugin.js",
+  "capabilities": [
+    "workspace.read",
+    "process.exec",
+    "timers"
+  ],
+  "processes": [
+    {
+      "id": "list",
+      "command": [
+        "gh",
+        "api",
+        "graphql",
+        "-f",
+        "query=query{viewer{login} mine:search(query:\"is:pr is:open archived:false sort:updated-desc author:@me\",type:ISSUE,first:50){issueCount nodes{...on PullRequest{number title url isDraft updatedAt reviewDecision mergeable repository{nameWithOwner} commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}} review:search(query:\"is:pr is:open archived:false sort:updated-desc review-requested:@me\",type:ISSUE,first:50){issueCount nodes{...on PullRequest{number title url isDraft updatedAt reviewDecision mergeable repository{nameWithOwner} commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}}}"
+      ]
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "inbox",
+        "title": "Home Inbox",
+        "icon": "tray.full",
+        "location": "right"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open",
+        "title": "Home Inbox",
+        "icon": "tray.full",
+        "slots": [
+          "palette"
+        ],
+        "opens": "inbox"
+      },
+      {
+        "id": "refresh",
+        "title": "Refresh Home Inbox",
+        "icon": "arrow.clockwise",
+        "slots": [
+          "palette"
+        ]
+      }
+    ]
+  }
+}
