@@ -17,7 +17,7 @@
  * plugin only in projects with a recognized GitHub or GitLab remote. API 18 adds project-scoped
  * stack inventory, native action presentation, and mutation reservations in `@alas/plugin/stacks`.
  * API 19 adds workspace footer items with meters, deadlines and commands.
- * API 20 adds `requires.noProject`, for plugins that run only in the No project entry.
+ * API 20 lets a plugin run in the No project entry: `noProject` there as well, `requires.noProject` there only.
  * For the page's side, see `@alas/plugin/page`.
  *
  * Inside Alas the only globals are the ECMAScript built-ins and `alas`: no `console`,
@@ -83,6 +83,11 @@ export interface Manifest {
    * `alas.no-project`), one instance for the home folder instead of one per project.
    */
   requires?: { codeHost?: "github" | "gitlab"; noProject?: boolean };
+  /**
+   * API 20: also run in the built-in No project entry (project id `alas.no-project`), beside the user's
+   * projects. Plugins without it, or without `requires.noProject`, never run there.
+   */
+  noProject?: boolean;
   contributes?: {
     /** At most 4. */
     tabs?: TabDecl[];
