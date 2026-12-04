@@ -195,6 +195,30 @@
       "icon": "checklist"
     },
     {
+      "id": "io.nlopez.machine-status",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 20,
+          "capabilities": [
+            "workspace.read",
+            "process.exec",
+            "timers"
+          ],
+          "manifest": "https://github.com/mrmans0n/alas-plugins/releases/download/machine-status-v0.1.0/plugin.json",
+          "entry": "https://github.com/mrmans0n/alas-plugins/releases/download/machine-status-v0.1.0/plugin.js",
+          "hash": "6a2281efc31de8e80e4ee77aed2b1aaa51c5bb706768c8b8802242eba9775b54",
+          "released": "2026-12-04"
+        }
+      ],
+      "name": "Machine Status",
+      "summary": "Whether your SSH machines are up, with their load and disk, in No project.",
+      "homepage": "https://github.com/mrmans0n/alas-plugins/tree/main/plugins/machine-status",
+      "author": "Nacho Lopez",
+      "authorGitHub": "mrmans0n",
+      "icon": "server.rack"
+    },
+    {
       "id": "io.nlopez.nacho-mr-inbox",
       "versions": [
         {
