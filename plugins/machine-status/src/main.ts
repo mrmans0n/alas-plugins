@@ -20,8 +20,9 @@ function card(host: string): Node {
   const name = host.replace(/^.*@/, "");
   const state = reading ? level(reading) : undefined;
   const head: Node[] = [{ kind: "text", id: host + "-name", text: name, style: "title" }, { kind: "spacer", id: host + "-gap" }];
-  if (state) head.push({ kind: "badge", id: host + "-state", text: state === "ok" ? "up" : state === "warn" ? "busy" : "critical", tone: tones[state] });
-  else if (error) head.push({ kind: "badge", id: host + "-state", text: "unreachable", tone: "danger" });
+  // The last probe decides the badge: a kept reading says how the machine was, not that it is up.
+  if (error) head.push({ kind: "badge", id: host + "-state", text: "unreachable", tone: "danger" });
+  else if (state) head.push({ kind: "badge", id: host + "-state", text: state === "ok" ? "up" : state === "warn" ? "busy" : "critical", tone: tones[state] });
   else if (busy) head.push({ kind: "progress", id: host + "-wait" });
   const rows: Node[] = [{ kind: "hstack", id: host + "-head", align: "center", children: head }];
   if (reading) {

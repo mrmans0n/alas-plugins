@@ -32,4 +32,6 @@ test("probes each host from the home folder, badges the unreachable ones, and ke
   ({ shown, badge } = last());
   assert.deepEqual(badge, { panel: "machines", count: 1, tone: "danger" });
   assert.match(shown, /Load 1\.00 on 10 cores.*ssh: no route/);
+  assert.match(shown, /"me@mini\.local-state","text":"unreachable"/, "not the kept reading's badge");
+  assert.match(shown, /"root@server-state","text":"up"/);
 });
