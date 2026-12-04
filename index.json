@@ -77,6 +77,30 @@
       "icon": "chart.bar.xaxis"
     },
     {
+      "id": "io.nlopez.home-inbox",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 20,
+          "capabilities": [
+            "workspace.read",
+            "process.exec",
+            "timers"
+          ],
+          "manifest": "https://github.com/mrmans0n/alas-plugins/releases/download/home-inbox-v0.1.0/plugin.json",
+          "entry": "https://github.com/mrmans0n/alas-plugins/releases/download/home-inbox-v0.1.0/plugin.js",
+          "hash": "0f981a74c8f42da93aa468529133f654e9c85b8732bd1bcfe78b957128062475",
+          "released": "2026-12-04"
+        }
+      ],
+      "name": "Home Inbox",
+      "summary": "Your open pull requests and review requests across every GitHub repository, in No project.",
+      "homepage": "https://github.com/mrmans0n/alas-plugins/tree/main/plugins/home-inbox",
+      "author": "Nacho Lopez",
+      "authorGitHub": "mrmans0n",
+      "icon": "tray.full"
+    },
+    {
       "id": "io.nlopez.kanban",
       "versions": [
         {
