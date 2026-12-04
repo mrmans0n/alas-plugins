@@ -21,6 +21,7 @@ Plugins are experimental, and the API may still change.
 | [Agent Quotas](plugins/agent-quotas) | 19 | Live Claude and Codex subscription quotas and reset times in the workspace footer. |
 | [Agent Usage](plugins/agent-usage) | 20 | A dashboard of your agents' turns, tokens, cost and usage-limit hits, per day, agent, model and worktree, in every project and in No project. |
 | [Home Inbox](plugins/home-inbox) | 20 | Your open pull requests and review requests across every GitHub repository, in the No project entry, through `gh`. |
+| [Machine Status](plugins/machine-status) | 20 | Whether your SSH machines are up, with their load and disk, in the No project entry, through `ssh`. |
 | [Test & Benchmark Explorer](plugins/test-benchmark-explorer) | 16 | Structured test and benchmark artifacts, comparisons and captured source freshness. Requires the API 16 Alas companion. |
 
 ## How a plugin runs

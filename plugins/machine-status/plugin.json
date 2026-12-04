@@ -1,0 +1,68 @@
+{
+  "id": "io.nlopez.machine-status",
+  "name": "Machine Status",
+  "summary": "Whether your SSH machines are up, with their load and disk, in No project.",
+  "author": "Nacho Lopez",
+  "authorGitHub": "mrmans0n",
+  "icon": "server.rack",
+  "version": "0.1.0",
+  "api": 20,
+  "requires": {
+    "noProject": true
+  },
+  "entry": "plugin.js",
+  "capabilities": [
+    "workspace.read",
+    "process.exec",
+    "timers"
+  ],
+  "settings": [
+    {
+      "key": "hosts",
+      "title": "SSH hosts, separated by commas (user@host)",
+      "type": "string",
+      "default": ""
+    }
+  ],
+  "processes": [
+    {
+      "id": "probe",
+      "command": [
+        "sh",
+        "-c",
+        "exec ssh -o BatchMode=yes -o ConnectTimeout=5 -- \"$1\" 'exec sh -c \"LC_ALL=C; export LC_ALL; uptime; echo cores \\$(getconf _NPROCESSORS_ONLN); df -Pk \\\"\\$HOME\\\" | tail -1\"'",
+        "sh"
+      ],
+      "appendArgs": true
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "machines",
+        "title": "Machines",
+        "icon": "server.rack",
+        "location": "right"
+      }
+    ],
+    "commands": [
+      {
+        "id": "open",
+        "title": "Machine Status",
+        "icon": "server.rack",
+        "slots": [
+          "palette"
+        ],
+        "opens": "machines"
+      },
+      {
+        "id": "refresh",
+        "title": "Refresh Machine Status",
+        "icon": "arrow.clockwise",
+        "slots": [
+          "palette"
+        ]
+      }
+    ]
+  }
+}
