@@ -13,6 +13,7 @@ Plugins are experimental, and the API may still change.
 | [Kanban](plugins/kanban) | 12 | A ticket board. Starting a ticket starts an agent in a new worktree. |
 | [Pixel Office](plugins/pixel-office) | 4 | Your project as a pixel-art office, one character per agent session. |
 | [Linear](plugins/linear-bridge) | 5 | Your assigned Linear issues in a panel. Starting one runs an agent and comments back. |
+| [Jira](plugins/jira-bridge) | 6 | Your Jira work items in a panel, through `acli`. Starting one runs an agent and comments back. |
 | [Prompt Library](plugins/prompt-library) | 9 | Slash prompts for reviews, explanations, tests, commit messages and fixes, plus your own, managed in a Configure… sheet. |
 | [Notion Context](plugins/notion-context) | 7 | Adds a Notion page's content to every prompt sent to the project's agents. |
 | [Nacho's PR Inbox](plugins/nacho-pr-inbox) | 17 | The repository's open pull requests by what they need, with squash-merge for the ready ones, and the recently merged ones, through `gh`, locally or on an SSH host. |

@@ -1,0 +1,30 @@
+{
+  "id": "io.nlopez.jira-bridge",
+  "name": "Jira",
+  "summary": "Your Jira work items in a panel, through acli. Start one to run an agent on it and comment back when it finishes.",
+  "author": "Nacho Lopez",
+  "authorGitHub": "mrmans0n",
+  "icon": "checklist",
+  "version": "0.1.0",
+  "api": 6,
+  "entry": "plugin.js",
+  "capabilities": ["workspace.read", "session.read", "tasks.start", "process.exec", "timers", "notify"],
+  "events": ["session.finished"],
+  "settings": [
+    { "key": "jql", "title": "JQL (empty: your open work items)", "type": "string", "default": "" },
+    { "key": "comment", "title": "Comment on the work item when an agent starts and finishes", "type": "bool", "default": true }
+  ],
+  "processes": [
+    { "id": "search", "command": ["acli", "jira", "workitem", "search", "--json", "--limit", "50", "--jql"], "appendArgs": true },
+    { "id": "view", "command": ["acli", "jira", "workitem", "view", "--json"], "appendArgs": true },
+    {
+      "id": "comment",
+      "command": ["sh", "-c", "exec acli jira workitem comment create --key \"$1\" --body \"$2\"", "sh"],
+      "appendArgs": true
+    }
+  ],
+  "contributes": {
+    "commands": [{ "id": "refresh", "title": "Refresh Jira work items", "icon": "arrow.clockwise", "slots": ["palette", "menubar"] }],
+    "panels": [{ "id": "items", "title": "Jira", "icon": "checklist", "location": "right" }]
+  }
+}
