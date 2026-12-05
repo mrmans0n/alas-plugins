@@ -60,14 +60,15 @@ test("lists the work items, starts an agent on one, and comments when it starts 
   testHost.reply(task.id, { sessionId: "s1", branch: "cpcl-12" });
   const sent = testHost.takeSent();
   assert.deepEqual(sent.find((m) => m.method === "storage/set").params.value, { s1: "CPCL-12" });
-  assert.deepEqual(sent.find((m) => m.method === "process/run").params.args, ["CPCL-12", "Started an agent in Alas on branch cpcl-12"]);
+  const began = sent.find((m) => m.method === "process/run").params;
+  assert.deepEqual([began.args, began.stdin], [["CPCL-12"], "Started an agent in Alas on branch cpcl-12"]);
   assert.match(JSON.stringify(sent.findLast((m) => m.method === "view/render").params.root), /"start-CPCL-12","label":"Started","disabled":true/);
 
   testHost.notify("session/finished", { session: "other", worktree: "w" });
   testHost.notify("session/finished", { session: "s1", worktree: "w" });
   testHost.reply(one("session/last_message").id, { message: "-- Done, opened a PR." });
   const posted = one("process/run");
-  assert.deepEqual([posted.params.id, posted.params.args], ["comment", ["CPCL-12", "-- Done, opened a PR."]]);
+  assert.deepEqual([posted.params.id, posted.params.args, posted.params.stdin], ["comment", ["CPCL-12"], "-- Done, opened a PR."]);
   testHost.reply(posted.id, ok(""));
   assert.equal(one("notify").params.title, "Commented on CPCL-12");
 });

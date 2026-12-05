@@ -86,7 +86,8 @@ function refresh(): void {
 
 function comment(key: string, body: string, done?: () => void): void {
   if (!comments || !worktree) return;
-  processRun("comment", worktree, { args: [key, body] }, (outcome) => {
+  // On stdin: an appended argument holds at most 1 KiB.
+  processRun("comment", worktree, { args: [key], stdin: body }, (outcome) => {
     const failed = failure(outcome);
     if (failed) return notify(`Could not comment on ${key}`, failed);
     done?.();

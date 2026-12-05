@@ -24,7 +24,7 @@ npm install
 plugins/jira-bridge/build.sh
 ```
 
-`build.sh` installs into `~/Library/Application Support/Alas/Plugins/jira-bridge`.
+`build.sh` installs into `~/Library/Application Support/Alas/Plugins/io.nlopez.jira-bridge`.
 Set `ALAS_APP_SUPPORT_DIR` to install into an isolated Alas profile instead.
 Approve it in **Settings → Plugins**, then fill in its settings there.
 

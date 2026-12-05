@@ -19,7 +19,7 @@
     { "id": "view", "command": ["acli", "jira", "workitem", "view", "--json"], "appendArgs": true },
     {
       "id": "comment",
-      "command": ["sh", "-c", "exec acli jira workitem comment create --key \"$1\" --body \"$2\"", "sh"],
+      "command": ["sh", "-c", "body=$(cat); exec acli jira workitem comment create --key \"$1\" --body \"$body\"", "sh"],
       "appendArgs": true
     }
   ],
