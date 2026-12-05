@@ -114,6 +114,33 @@
       "icon": "tray.full"
     },
     {
+      "id": "io.nlopez.jira-bridge",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "api": 6,
+          "capabilities": [
+            "workspace.read",
+            "session.read",
+            "tasks.start",
+            "process.exec",
+            "timers",
+            "notify"
+          ],
+          "manifest": "https://github.com/mrmans0n/alas-plugins/releases/download/jira-bridge-v0.1.0/plugin.json",
+          "entry": "https://github.com/mrmans0n/alas-plugins/releases/download/jira-bridge-v0.1.0/plugin.js",
+          "hash": "41c31c1139eda21b4c9ef770cd10658be0fa7728ff40752e0cc9e3a4efc29e85",
+          "released": "2026-12-05"
+        }
+      ],
+      "name": "Jira",
+      "summary": "Your Jira work items in a panel, through acli. Start one to run an agent on it and comment back when it finishes.",
+      "homepage": "https://github.com/mrmans0n/alas-plugins/tree/main/plugins/jira-bridge",
+      "author": "Nacho Lopez",
+      "authorGitHub": "mrmans0n",
+      "icon": "checklist"
+    },
+    {
       "id": "io.nlopez.kanban",
       "versions": [
         {
